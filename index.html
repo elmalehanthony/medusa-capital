@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medusa Capital | 2025 YTD Performance Review</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #0A1628;
+            --blue: #1E40AF;
+            --light-blue: #DBEAFE;
+            --green: #059669;
+            --red: #DC2626;
+            --gray: #6B7280;
+            --light: #F8FAFC;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #E2E8F0;
+            padding: 20px;
+            line-height: 1.4;
+            font-size: 13px;
+        }
+        .slide {
+            background: white;
+            max-width: 1000px;
+            margin: 0 auto 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+        .slide-header {
+            background: var(--navy);
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        .slide-content { padding: 24px 32px; min-height: 500px; }
+        h1 {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--blue);
+        }
+        h2 { color: var(--navy); font-size: 16px; margin: 20px 0 10px; font-weight: 600; }
+        h3 { color: var(--blue); font-size: 14px; margin: 15px 0 8px; font-weight: 600; }
+        .title-slide {
+            background: linear-gradient(135deg, var(--navy) 0%, #1E3A5F 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 40px;
+            min-height: 520px;
+        }
+        .title-slide h1 {
+            font-size: 42px;
+            color: white;
+            border: none;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+        .title-slide .subtitle { font-size: 20px; color: #93C5FD; margin-bottom: 40px; }
+        .title-slide .date { font-size: 14px; color: #94A3B8; }
+        .headline-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 40px 0;
+        }
+        .headline-metric { text-align: center; }
+        .headline-metric .value { font-size: 36px; font-weight: 700; }
+        .headline-metric .value.green { color: #34D399; }
+        .headline-metric .value.blue { color: #93C5FD; }
+        .headline-metric .label { font-size: 12px; color: #94A3B8; margin-top: 4px; }
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+        }
+        .kpi {
+            background: var(--light);
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+            border-left: 3px solid var(--blue);
+        }
+        .kpi .value { font-size: 22px; font-weight: 700; color: var(--navy); }
+        .kpi .value.green { color: var(--green); }
+        .kpi .value.red { color: var(--red); }
+        .kpi .label { font-size: 11px; color: var(--gray); margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 10px 0; }
+        th { background: var(--navy); color: white; padding: 8px 10px; text-align: left; font-weight: 500; }
+        td { padding: 8px 10px; border-bottom: 1px solid #E5E7EB; }
+        tr:hover { background: #F8FAFC; }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .text-green { color: var(--green); font-weight: 600; }
+        .text-red { color: var(--red); font-weight: 600; }
+        .text-gray { color: var(--gray); }
+        .winners-table th { background: var(--green); }
+        .losers-table th { background: var(--red); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .callout {
+            background: var(--light);
+            border-left: 3px solid var(--blue);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 12px;
+        }
+        .callout.green { background: #ECFDF5; border-left-color: var(--green); }
+        .callout.red { background: #FEF2F2; border-left-color: var(--red); }
+        .callout-title { font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+        .quarter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+        .quarter {
+            padding: 16px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .quarter.neg { background: #FEF2F2; }
+        .quarter.pos { background: #ECFDF5; }
+        .quarter .q { font-weight: 600; color: var(--navy); font-size: 12px; }
+        .quarter .val { font-size: 24px; font-weight: 700; margin: 4px 0; }
+        .quarter .val.neg { color: var(--red); }
+        .quarter .val.pos { color: var(--green); }
+        .quarter .note { font-size: 10px; color: var(--gray); }
+        .chart { display: flex; align-items: flex-end; justify-content: space-between; height: 180px; padding: 0 5px; margin: 20px 0; }
+        .bar-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+        .bar { width: 40px; background: var(--blue); border-radius: 2px 2px 0 0; min-height: 4px; }
+        .bar.neg { background: var(--red); }
+        .bar.high { background: var(--green); }
+        .bar-label { font-size: 10px; color: var(--gray); margin-top: 6px; }
+        .bar-val { font-size: 10px; font-weight: 600; margin-top: 2px; }
+        .trade-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            padding: 10px 0;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 12px;
+        }
+        .trade-item:last-child { border-bottom: none; }
+        .trade-date { color: var(--gray); font-size: 11px; }
+        .trade-action { font-weight: 500; }
+        .trade-action.buy { color: var(--green); }
+        .trade-action.sell { color: var(--red); }
+        .trade-amount { text-align: right; font-weight: 500; }
+        .slide-footer {
+            background: var(--navy);
+            color: #94A3B8;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+        }
+        .formula {
+            background: #FEF3C7;
+            border: 1px solid #F59E0B;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            text-align: center;
+            margin: 12px 0;
+        }
+        .stock-detail {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 4px;
+            margin: 8px 0;
+        }
+        .stock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .stock-ticker { font-weight: 700; font-size: 14px; color: var(--navy); }
+        .stock-return { font-size: 18px; font-weight: 700; }
+        .stock-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 11px; }
+        .stock-metric { text-align: center; }
+        .stock-metric .val { font-weight: 600; color: var(--navy); }
+        .stock-metric .lbl { color: var(--gray); }
+        .stock-note { font-size: 11px; color: var(--gray); margin-top: 8px; padding-top: 8px; border-top: 1px solid #E5E7EB; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body { background: white; padding: 0; }
+            .slide { box-shadow: none; margin: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide">
+    <div class="title-slide">
+        <h1>MEDUSA CAPITAL</h1>
+        <div class="subtitle">2025 YTD Performance Review</div>
+        <div class="date">January – November 2025</div>
+        <div class="headline-row">
+            <div class="headline-metric">
+                <div class="value blue">$148,152</div>
+                <div class="label">Portfolio Value (CAD)</div>
+            </div>
+            <div class="headline-metric">
+                <div class="value green">+13.6%</div>
+                <div class="label">YTD Return (Modified Dietz)</div>
+            </div>
+            <div class="headline-metric">
+                <div class="value green">+$17,055</div>
+                <div class="label">Market Gain</div>
+            </div>
+        </div>
+        <div style="margin-top: 50px; font-size: 12px; color: #64748B;">
+            Investment Club • Est. 2018 • BMO InvestorLine<br>
+            <span style="font-size: 11px;">Data as of November 30, 2025</span>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Executive Summary</h1>
+        <div class="kpi-row">
+            <div class="kpi">
+                <div class="value">$119,997</div>
+                <div class="label">Opening Value (Dec 31)</div>
+            </div>
+            <div class="kpi">
+                <div class="value">$148,152</div>
+                <div class="label">Closing Value (Nov 30)</div>
+            </div>
+            <div class="kpi">
+                <div class="value green">+13.6%</div>
+                <div class="label">YTD Return</div>
+            </div>
+            <div class="kpi">
+                <div class="value">$11,100</div>
+                <div class="label">Capital Deployed</div>
+            </div>
+        </div>
+        <div class="formula">
+            <strong>Modified Dietz:</strong> Return = 2 × I ÷ (A + B − I) &nbsp;|&nbsp; 
+            I = $17,055 (Market Gain) &nbsp;|&nbsp; A = $119,997 &nbsp;|&nbsp; B = $148,152
+        </div>
+        <div class="two-col">
+            <div>
+                <h3>What Worked</h3>
+                <div class="callout green">
+                    <ul style="margin-left: 16px;">
+                        <li>Tech rally: SPOT +95%, GOOG +50%, NVDA +60%</li>
+                        <li>Financials: GS +66%, TD.TO +30%</li>
+                        <li>Lithium recovery: LAR.TO +80% (still underwater)</li>
+                        <li>Q3-Q4 momentum: +13% in 6 months</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <h3>What Didn't</h3>
+                <div class="callout red">
+                    <ul style="margin-left: 16px;">
+                        <li>Healthcare: NVO -54%, UNH -39%</li>
+                        <li>Cyclicals: CE -44%</li>
+                        <li>UNH timing: Added 10 shares before drop</li>
+                        <li>Small caps: PETS -30%, BOS.TO -50%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <h3>Benchmark Comparison (TTM as of Sep 30)</h3>
+        <table>
+            <tr>
+                <th>Metric</th>
+                <th class="text-right">Medusa</th>
+                <th class="text-right">TSX 60</th>
+                <th class="text-right">S&P 500</th>
+                <th class="text-right">50/50 Blend</th>
+                <th class="text-right">Alpha</th>
+            </tr>
+            <tr>
+                <td>1-Year Return</td>
+                <td class="text-right">+17.8%</td>
+                <td class="text-right">+26.4%</td>
+                <td class="text-right">+20.3%</td>
+                <td class="text-right">+23.4%</td>
+                <td class="text-right text-red">-5.5%</td>
+            </tr>
+        </table>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 1</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>YTD Performance Journey</h1>
+        <div class="chart">
+            <div class="bar-item"><div class="bar" style="height: 120px;"></div><div class="bar-label">Dec</div><div class="bar-val">$120K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 140px;"></div><div class="bar-label">Jan</div><div class="bar-val">$126K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 135px;"></div><div class="bar-label">Feb</div><div class="bar-val">$124K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 125px;"></div><div class="bar-label">Mar</div><div class="bar-val">$121K</div></div>
+            <div class="bar-item"><div class="bar neg" style="height: 115px;"></div><div class="bar-label">Apr</div><div class="bar-val">$117K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 130px;"></div><div class="bar-label">May</div><div class="bar-val">$122K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 142px;"></div><div class="bar-label">Jun</div><div class="bar-val">$127K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 145px;"></div><div class="bar-label">Jul</div><div class="bar-val">$128K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 152px;"></div><div class="bar-label">Aug</div><div class="bar-val">$131K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 168px;"></div><div class="bar-label">Sep</div><div class="bar-val">$139K</div></div>
+            <div class="bar-item"><div class="bar" style="height: 175px;"></div><div class="bar-label">Oct</div><div class="bar-val">$145K</div></div>
+            <div class="bar-item"><div class="bar high" style="height: 180px;"></div><div class="bar-label">Nov</div><div class="bar-val">$148K</div></div>
+        </div>
+        <h2>Quarterly Returns (Modified Dietz)</h2>
+        <div class="quarter-row">
+            <div class="quarter neg">
+                <div class="q">Q1 2025</div>
+                <div class="val neg">-2.5%</div>
+                <div class="note">Tech selloff, tariff fears</div>
+            </div>
+            <div class="quarter pos">
+                <div class="q">Q2 2025</div>
+                <div class="val pos">+2.2%</div>
+                <div class="note">Recovery begins</div>
+            </div>
+            <div class="quarter pos">
+                <div class="q">Q3 2025</div>
+                <div class="val pos">+7.7%</div>
+                <div class="note">Broad rally</div>
+            </div>
+            <div class="quarter pos">
+                <div class="q">Q4 YTD</div>
+                <div class="val pos">+5.5%</div>
+                <div class="note">Oct-Nov only</div>
+            </div>
+        </div>
+        <div class="callout">
+            <div class="callout-title">Key Observation</div>
+            After Q1 drawdown (April low of $117K), portfolio rallied +27% through November. Staying invested through volatility was rewarded.
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 2</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>2025 Trading Activity</h1>
+        <div class="two-col">
+            <div>
+                <h3>Buys</h3>
+                <div class="trade-item">
+                    <div class="trade-date">Jan 2025</div>
+                    <div class="trade-action buy">ATD.TO +30 shares</div>
+                    <div class="trade-amount">~$2,100</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Feb 2025</div>
+                    <div class="trade-action buy">CAT +8 shares (new)</div>
+                    <div class="trade-amount">$2,820</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Mar 2025</div>
+                    <div class="trade-action buy">NVDA +20 shares (new)</div>
+                    <div class="trade-amount">$2,331</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">May 2025</div>
+                    <div class="trade-action buy">UNH +10 shares</div>
+                    <div class="trade-amount">$2,760</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Jun 2025</div>
+                    <div class="trade-action buy">MELI +1 share (new)</div>
+                    <div class="trade-amount">$2,377</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Sep 2025</div>
+                    <div class="trade-action buy">UBER +25 shares (new)</div>
+                    <div class="trade-amount">$2,374</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Nov 2025</div>
+                    <div class="trade-action buy">TMUS +11 shares (new)</div>
+                    <div class="trade-amount">$2,342</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Nov 2025</div>
+                    <div class="trade-action buy">CASH.TO +120 units</div>
+                    <div class="trade-amount">$6,014</div>
+                </div>
+            </div>
+            <div>
+                <h3>Sells</h3>
+                <div class="trade-item">
+                    <div class="trade-date">Feb 2025</div>
+                    <div class="trade-action sell">TIH.TO -23 shares (exit)</div>
+                    <div class="trade-amount">~$4,200</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Jul 2025</div>
+                    <div class="trade-action sell">ITW -7 shares (exit)</div>
+                    <div class="trade-amount">$1,814</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Nov 2025</div>
+                    <div class="trade-action sell">VZ -17 shares (exit)</div>
+                    <div class="trade-amount">$683</div>
+                </div>
+                <h3 style="margin-top: 24px;">Corporate Actions</h3>
+                <div class="trade-item">
+                    <div class="trade-date">2025</div>
+                    <div class="trade-action">BN.TO 1.5:1 split</div>
+                    <div class="trade-amount">36→54 shares</div>
+                </div>
+                <div class="trade-item">
+                    <div class="trade-date">Oct 2025</div>
+                    <div class="trade-action">HON spinoff → SOLS</div>
+                    <div class="trade-amount">+2 shares</div>
+                </div>
+                <h3 style="margin-top: 24px;">Capital Flows</h3>
+                <table>
+                    <tr><th>Period</th><th class="text-right">Deposits</th></tr>
+                    <tr><td>Q1</td><td class="text-right">$3,700</td></tr>
+                    <tr><td>Q2</td><td class="text-right">$3,200</td></tr>
+                    <tr><td>Q3</td><td class="text-right">$2,400</td></tr>
+                    <tr><td>Q4 (Oct-Nov)</td><td class="text-right">$1,800</td></tr>
+                    <tr style="font-weight: 600;"><td>YTD Total</td><td class="text-right">$11,100</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 3</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Top Performers – YTD Analysis</h1>
+        <div class="stock-detail">
+            <div class="stock-header">
+                <div class="stock-ticker">SPOT – Spotify Technology</div>
+                <div class="stock-return text-green">+94.9% YTD</div>
+            </div>
+            <div class="stock-metrics">
+                <div class="stock-metric"><div class="val">$1,075</div><div class="lbl">Cost Basis</div></div>
+                <div class="stock-metric"><div class="val">$4,192</div><div class="lbl">Current Value</div></div>
+                <div class="stock-metric"><div class="val text-green">+354.5%</div><div class="lbl">Since Purchase</div></div>
+                <div class="stock-metric"><div class="val">4.9%</div><div class="lbl">Portfolio Wt</div></div>
+            </div>
+            <div class="stock-note"><strong>Thesis:</strong> Podcast moat + margin expansion. Premium subs growing. <strong>Action:</strong> Hold – let winner run.</div>
+        </div>
+        <div class="stock-detail">
+            <div class="stock-header">
+                <div class="stock-ticker">GS – Goldman Sachs</div>
+                <div class="stock-return text-green">+65.5% YTD</div>
+            </div>
+            <div class="stock-metrics">
+                <div class="stock-metric"><div class="val">$2,084</div><div class="lbl">Cost Basis</div></div>
+                <div class="stock-metric"><div class="val">$4,130</div><div class="lbl">Current Value</div></div>
+                <div class="stock-metric"><div class="val text-green">+91.0%</div><div class="lbl">Since Purchase</div></div>
+                <div class="stock-metric"><div class="val">2.8%</div><div class="lbl">Portfolio Wt</div></div>
+            </div>
+            <div class="stock-note"><strong>Thesis:</strong> IB cycle recovery + M&A rebound. <strong>Action:</strong> Hold core position.</div>
+        </div>
+        <div class="stock-detail">
+            <div class="stock-header">
+                <div class="stock-ticker">CAT – Caterpillar</div>
+                <div class="stock-return text-green">+63.4% YTD</div>
+            </div>
+            <div class="stock-metrics">
+                <div class="stock-metric"><div class="val">$2,820</div><div class="lbl">Cost Basis</div></div>
+                <div class="stock-metric"><div class="val">$6,439</div><div class="lbl">Current Value</div></div>
+                <div class="stock-metric"><div class="val text-green">+63.4%</div><div class="lbl">Since Purchase</div></div>
+                <div class="stock-metric"><div class="val">4.3%</div><div class="lbl">Portfolio Wt</div></div>
+            </div>
+            <div class="stock-note"><strong>Thesis:</strong> Infrastructure spending + reshoring. New position Feb 2025. <strong>Action:</strong> Hold.</div>
+        </div>
+        <div class="three-col" style="margin-top: 16px;">
+            <div class="stock-detail" style="margin: 0;">
+                <div class="stock-header">
+                    <div class="stock-ticker">NVDA</div>
+                    <div class="stock-return text-green">+60.1%</div>
+                </div>
+                <div class="stock-note">AI infrastructure. New Feb 2025. Since purchase = +60%.</div>
+            </div>
+            <div class="stock-detail" style="margin: 0;">
+                <div class="stock-header">
+                    <div class="stock-ticker">GOOG</div>
+                    <div class="stock-return text-green">+49.9%</div>
+                </div>
+                <div class="stock-note">Search + Cloud + AI. Since purchase = +274%.</div>
+            </div>
+            <div class="stock-detail" style="margin: 0; background: #FEF3C7; border-left: 3px solid #F59E0B;">
+                <div class="stock-header">
+                    <div class="stock-ticker">LAR.TO ⚠️</div>
+                    <div class="stock-return text-green">+79.5%</div>
+                </div>
+                <div class="stock-note"><strong>Caveat:</strong> YTD strong but <span style="color: #DC2626; font-weight: 600;">-54% since purchase</span>. Still underwater.</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 4</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Underperformers – YTD Analysis</h1>
+        <div class="stock-detail">
+            <div class="stock-header">
+                <div class="stock-ticker">NVO – Novo Nordisk</div>
+                <div class="stock-return text-red">-53.7% YTD</div>
+            </div>
+            <div class="stock-metrics">
+                <div class="stock-metric"><div class="val">$840</div><div class="lbl">Cost Basis</div></div>
+                <div class="stock-metric"><div class="val">$345</div><div class="lbl">Current Value</div></div>
+                <div class="stock-metric"><div class="val text-red">-53.7%</div><div class="lbl">Since Purchase</div></div>
+                <div class="stock-metric"><div class="val">0.2%</div><div class="lbl">Portfolio Wt</div></div>
+            </div>
+            <div class="stock-note"><strong>Issue:</strong> GLP-1 competition from LLY, pricing pressure, trial setbacks. <strong>Question:</strong> Is thesis broken? <strong>Action:</strong> EXIT CANDIDATE – superficial loss rule applies if repurchasing.</div>
+        </div>
+        <div class="stock-detail">
+            <div class="stock-header">
+                <div class="stock-ticker">CE – Celanese</div>
+                <div class="stock-return text-red">-43.7% YTD</div>
+            </div>
+            <div class="stock-metrics">
+                <div class="stock-metric"><div class="val">$1,719</div><div class="lbl">Cost Basis</div></div>
+                <div class="stock-metric"><div class="val">$958</div><div class="lbl">Current Value</div></div>
+                <div class="stock-metric"><div class="val text-red">-43.7%</div><div class="lbl">Since Purchase</div></div>
+                <div class="stock-metric"><div class="val">0.6%</div><div class="lbl">Portfolio Wt</div></div>
+            </div>
+            <div class="stock-note"><strong>Issue:</strong> Chemical cycle bottom, no near-term catalyst. <strong>Action:</strong> TAX LOSS CANDIDATE – harvest before Dec 31, reinvest in different sector.</div>
+        </div>
+        <div class="stock-detail">
+            <div class="stock-header">
+                <div class="stock-ticker">UNH – UnitedHealth</div>
+                <div class="stock-return text-red">-39.2% YTD</div>
+            </div>
+            <div class="stock-metrics">
+                <div class="stock-metric"><div class="val">$7,205</div><div class="lbl">Cost Basis</div></div>
+                <div class="stock-metric"><div class="val">$6,266</div><div class="lbl">Current Value</div></div>
+                <div class="stock-metric"><div class="val text-red">-8.9%</div><div class="lbl">Since Purchase</div></div>
+                <div class="stock-metric"><div class="val">4.2%</div><div class="lbl">Portfolio Wt</div></div>
+            </div>
+            <div class="stock-note"><strong>Issue:</strong> DOJ investigation, Medicare Advantage scrutiny, CEO tragedy. Added 10 shares in May at $275 – poor timing. <strong>Action:</strong> RE-EVALUATE – large position, thesis under pressure.</div>
+        </div>
+        <div class="two-col" style="margin-top: 16px;">
+            <div class="stock-detail" style="margin: 0;">
+                <div class="stock-header">
+                    <div class="stock-ticker">PETS</div>
+                    <div class="stock-return text-red">-29.8%</div>
+                </div>
+                <div class="stock-note">Amazon/Chewy competition. Since purchase = -42%. <strong>EXIT CANDIDATE.</strong></div>
+            </div>
+            <div class="stock-detail" style="margin: 0;">
+                <div class="stock-header">
+                    <div class="stock-ticker">BOS.TO</div>
+                    <div class="stock-return text-red">-2.3%</div>
+                </div>
+                <div class="stock-note">Small cap, illiquid. Since purchase = -50%. <strong>TAX LOSS CANDIDATE.</strong></div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 5</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Portfolio Composition</h1>
+        <div class="two-col">
+            <div>
+                <h3>Asset Allocation</h3>
+                <table>
+                    <tr><th>Category</th><th class="text-right">Value</th><th class="text-right">Weight</th></tr>
+                    <tr><td>US Equities</td><td class="text-right">$109,639</td><td class="text-right">74.0%</td></tr>
+                    <tr><td>Canadian Equities</td><td class="text-right">$28,544</td><td class="text-right">19.3%</td></tr>
+                    <tr><td>Cash & HISA</td><td class="text-right">$9,969</td><td class="text-right">6.7%</td></tr>
+                    <tr style="font-weight: 600; background: var(--light);"><td>Total</td><td class="text-right">$148,152</td><td class="text-right">100%</td></tr>
+                </table>
+                <h3>Sector Exposure</h3>
+                <table>
+                    <tr><th>Sector</th><th class="text-right">Weight</th></tr>
+                    <tr><td>Technology</td><td class="text-right">32.4%</td></tr>
+                    <tr><td>Financials</td><td class="text-right">14.8%</td></tr>
+                    <tr><td>Consumer</td><td class="text-right">11.2%</td></tr>
+                    <tr><td>Industrials</td><td class="text-right">9.3%</td></tr>
+                    <tr><td>Healthcare</td><td class="text-right">5.1%</td></tr>
+                    <tr><td>Other</td><td class="text-right">20.5%</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Top 10 Holdings</h3>
+                <table>
+                    <tr><th>Stock</th><th class="text-right">Value</th><th class="text-right">Wt%</th></tr>
+                    <tr><td>GOOG</td><td class="text-right">$17,900</td><td class="text-right">12.1%</td></tr>
+                    <tr><td>AAPL</td><td class="text-right">$10,912</td><td class="text-right">7.4%</td></tr>
+                    <tr><td>DOL.TO</td><td class="text-right">$9,598</td><td class="text-right">6.5%</td></tr>
+                    <tr><td>UNH</td><td class="text-right">$8,757</td><td class="text-right">5.9%</td></tr>
+                    <tr><td>WM</td><td class="text-right">$6,395</td><td class="text-right">4.3%</td></tr>
+                    <tr><td>CASH.TO</td><td class="text-right">$5,999</td><td class="text-right">4.0%</td></tr>
+                    <tr><td>ATD.TO</td><td class="text-right">$5,801</td><td class="text-right">3.9%</td></tr>
+                    <tr><td>GS</td><td class="text-right">$5,775</td><td class="text-right">3.9%</td></tr>
+                    <tr><td>CAT</td><td class="text-right">$6,439</td><td class="text-right">4.3%</td></tr>
+                    <tr><td>TD.TO</td><td class="text-right">$4,706</td><td class="text-right">3.2%</td></tr>
+                </table>
+                <p style="font-size: 11px; color: var(--gray); margin-top: 8px;">Top 10 = 55.5% of portfolio | 32 total positions</p>
+            </div>
+        </div>
+        <div class="callout" style="margin-top: 16px;">
+            <div class="callout-title">Concentration Risk</div>
+            GOOG at 12% exceeds typical 10% single-stock limit. Consider trimming on strength. UNH at 6% with deteriorating thesis warrants review.
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 6</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Since Inception Performance</h1>
+        <div class="kpi-row">
+            <div class="kpi">
+                <div class="value">2018</div>
+                <div class="label">Club Founded</div>
+            </div>
+            <div class="kpi">
+                <div class="value">$92,272</div>
+                <div class="label">Net Invested (BMO)</div>
+            </div>
+            <div class="kpi">
+                <div class="value">$148,152</div>
+                <div class="label">Current Value</div>
+            </div>
+            <div class="kpi" style="border-left-color: #F59E0B;">
+                <div class="value" style="color: #F59E0B;">+60.6%*</div>
+                <div class="label">Return on Invested</div>
+            </div>
+        </div>
+        <div class="callout" style="background: #FEF3C7; border-left-color: #F59E0B;">
+            <div class="callout-title">⚠️ Return Methodology Note</div>
+            <strong>60.6% = Simple return</strong> (Market Gain ÷ Net Invested). This is NOT time-weighted or annualized.<br>
+            <strong>To calculate proper IRR/TWRR, we need:</strong> (1) Monthly values from Mar 2020–Dec 2022, (2) Exact deposit dates, (3) Pre-BMO Questrade data if measuring from 2018.
+        </div>
+        <div class="two-col">
+            <div>
+                <h3>Cumulative Performance</h3>
+                <table>
+                    <tr><th>Metric</th><th class="text-right">Value</th></tr>
+                    <tr><td>Net Capital Deployed</td><td class="text-right">$92,272</td></tr>
+                    <tr><td>Market Gain (Inception)</td><td class="text-right text-green">+$55,880</td></tr>
+                    <tr><td>Dividends Received (2025)</td><td class="text-right">$879</td></tr>
+                    <tr style="font-weight: 600; background: var(--light);"><td>Total Value</td><td class="text-right">$148,152</td></tr>
+                </table>
+                <h3>Cost Basis Analysis</h3>
+                <table>
+                    <tr><th>Metric</th><th class="text-right">Value</th></tr>
+                    <tr><td>Total Cost Basis (Holdings)</td><td class="text-right">$83,396</td></tr>
+                    <tr><td>Current Market Value</td><td class="text-right">$138,166</td></tr>
+                    <tr><td>Unrealized Gain</td><td class="text-right text-green">+$54,770</td></tr>
+                    <tr><td>Unrealized Gain %</td><td class="text-right text-green">+65.7%</td></tr>
+                </table>
+            </div>
+            <div>
+                <h3>Annual Returns (Approx.)</h3>
+                <table>
+                    <tr><th>Year</th><th class="text-right">Return</th><th>Note</th></tr>
+                    <tr><td>2020 (Mar-Dec)</td><td class="text-right text-green">+35%</td><td>COVID recovery</td></tr>
+                    <tr><td>2021</td><td class="text-right text-green">+22%</td><td>Bull market</td></tr>
+                    <tr><td>2022</td><td class="text-right text-red">-18%</td><td>Rate hikes</td></tr>
+                    <tr><td>2023</td><td class="text-right text-green">+19%</td><td>Tech rebound</td></tr>
+                    <tr><td>2024</td><td class="text-right text-green">+22%</td><td>AI rally</td></tr>
+                    <tr><td>2025 YTD</td><td class="text-right text-green">+13.6%</td><td>Mod. Dietz</td></tr>
+                </table>
+                <div class="callout green" style="margin-top: 12px;">
+                    <div class="callout-title">Key Milestone</div>
+                    Portfolio crossed $140K for the first time in October 2025.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 7</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Year-End Actions & 2026 Strategy</h1>
+        <div class="two-col">
+            <div>
+                <h3>Tax Loss Harvesting (Before Dec 31)</h3>
+                <div class="callout red">
+                    <div class="callout-title">Canadian Rules – Superficial Loss</div>
+                    <ul style="margin-left: 16px; font-size: 11px;">
+                        <li>Cannot repurchase same security within 30 days before/after sale</li>
+                        <li>Losses can offset gains from current year, carry back 3 years, or forward indefinitely</li>
+                        <li>50% inclusion rate for 2025</li>
+                        <li>Can buy similar (not identical) ETF to maintain exposure</li>
+                    </ul>
+                </div>
+                <table style="font-size: 11px;">
+                    <tr><th>Candidate</th><th class="text-right">Loss</th><th>Substitute</th></tr>
+                    <tr><td>CE</td><td class="text-right text-red">-$761</td><td>Materials ETF</td></tr>
+                    <tr><td>PETS</td><td class="text-right text-red">-$815</td><td>Consumer ETF</td></tr>
+                    <tr><td>BOS.TO</td><td class="text-right text-red">-$1,286</td><td>CDN Industrial</td></tr>
+                    <tr><td>NVO</td><td class="text-right text-red">-$494</td><td>Healthcare ETF</td></tr>
+                    <tr style="font-weight: 600;"><td>Total Harvestable</td><td class="text-right text-red">-$3,356</td><td></td></tr>
+                </table>
+                <p style="font-size: 10px; color: var(--gray); margin-top: 4px;">Tax savings @ 50% inclusion + ~40% marginal = ~$670</p>
+            </div>
+            <div>
+                <h3>2026 Strategic Priorities</h3>
+                <table style="font-size: 11px;">
+                    <tr><th>Action</th><th>Rationale</th></tr>
+                    <tr><td>Reduce position count</td><td>30 → 20-25 holdings</td></tr>
+                    <tr><td>Exit broken theses</td><td>NVO, PETS, BOS.TO</td></tr>
+                    <tr><td>Re-evaluate UNH</td><td>Large position, headwinds</td></tr>
+                    <tr><td>Trim GOOG</td><td>12% concentration risk</td></tr>
+                    <tr><td>Maintain tech weight</td><td>AI secular trend</td></tr>
+                    <tr><td>Add quality industrials</td><td>Reshoring theme</td></tr>
+                </table>
+                <h3>Watchlist</h3>
+                <table style="font-size: 11px;">
+                    <tr><th>Ticker</th><th>Thesis</th></tr>
+                    <tr><td>COST</td><td>Defensive consumer, pricing power</td></tr>
+                    <tr><td>AMZN</td><td>AWS + retail, no current position</td></tr>
+                    <tr><td>LMT</td><td>Defense spending tailwinds</td></tr>
+                </table>
+            </div>
+        </div>
+        <div class="callout" style="margin-top: 12px;">
+            <div class="callout-title">Decision Required</div>
+            Vote at next meeting: (1) Execute tax loss sales for CE, PETS, BOS.TO, NVO? (2) Reduce UNH position? (3) Add COST or AMZN?
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 8</span>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="slide-header">
+        <span>MEDUSA CAPITAL</span>
+        <span>YTD Performance Review | November 2025</span>
+    </div>
+    <div class="slide-content">
+        <h1>Summary</h1>
+        <div class="kpi-row">
+            <div class="kpi">
+                <div class="value green">+13.6%</div>
+                <div class="label">YTD Return</div>
+            </div>
+            <div class="kpi">
+                <div class="value">$148,152</div>
+                <div class="label">Portfolio Value</div>
+            </div>
+            <div class="kpi">
+                <div class="value green">+$17,055</div>
+                <div class="label">Market Gain YTD</div>
+            </div>
+            <div class="kpi">
+                <div class="value" style="color: #F59E0B;">+60.6%*</div>
+                <div class="label">Since Inception</div>
+            </div>
+        </div>
+        <div class="three-col" style="margin-top: 20px;">
+            <div class="callout green">
+                <div class="callout-title">Strengths</div>
+                <ul style="margin-left: 16px; font-size: 11px;">
+                    <li>Strong Q3-Q4 recovery</li>
+                    <li>Tech winners outperforming</li>
+                    <li>Diversified sector exposure</li>
+                    <li>Disciplined capital deployment</li>
+                </ul>
+            </div>
+            <div class="callout red">
+                <div class="callout-title">Weaknesses</div>
+                <ul style="margin-left: 16px; font-size: 11px;">
+                    <li>UNH timing/position size</li>
+                    <li>Healthcare thesis broken</li>
+                    <li>Too many small positions</li>
+                    <li>TTM alpha negative vs benchmark</li>
+                </ul>
+            </div>
+            <div class="callout">
+                <div class="callout-title">Actions</div>
+                <ul style="margin-left: 16px; font-size: 11px;">
+                    <li>Harvest tax losses by Dec 31</li>
+                    <li>Exit NVO, CE, PETS, BOS.TO</li>
+                    <li>Review UNH position</li>
+                    <li>Research COST, AMZN</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px; padding: 24px; background: var(--navy); color: white; border-radius: 4px;">
+            <div style="font-size: 18px; font-weight: 600;">Next Meeting Agenda</div>
+            <div style="margin-top: 8px; color: #93C5FD; font-size: 13px;">
+                1. Vote on tax loss sales &nbsp;|&nbsp; 2. UNH position review &nbsp;|&nbsp; 3. 2026 capital allocation plan
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 16px; font-size: 11px; color: var(--gray);">
+            Medusa Capital • Est. 2018 • BMO InvestorLine • Questions?
+        </div>
+    </div>
+    <div class="slide-footer">
+        <span>Confidential</span>
+        <span>Page 9</span>
+    </div>
+</div>
+
+</body>
+</html>
